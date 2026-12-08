@@ -115,9 +115,16 @@ are reconstructions.
   it for performance or backtests. Hyperparameters are a priori: never tune them on results.
 - Phase 3.3 done: `mrm regimes-v2-diagnose` (read-only) describes the stored PIT states: profile
   per state, stress episodes vs refits, refit segments x state (means of labelled days, not
-  emission means). Input for ADR 0008 (not written yet).
-- Next: Phase 4 allocation strategies + backtest, performance per regime (act on the regime of
-  `t` from `t + 1`; state the SPY-volatility circularity next to per-regime tables).
+  emission means). Input for ADR 0008.
+- Phase 3.4 done (docs only): ADR 0008, decided after seeing results. v1 is the primary regime
+  signal; v2 `point_in_time` is read as stress / no stress (calm + tension), descriptive only,
+  never in allocations, rebalancing or backtest logic. Since 2010-07 v1 is calm 4086 / tension 39
+  / stress 0 and all v1 stress is 2008-09 on backcast NFCI: per-regime tables cannot support
+  conclusions about stress performance. v1 barely reacts to 2020 and 2022 (open limitation,
+  thresholds unchanged).
+- Next: Phase 4 allocation strategies + backtest, performance per regime grouped by v1 (act on
+  the regime of `t` from `t + 1`; print episode/day counts and state the SPY-volatility
+  circularity next to any v2 contrast).
 
 ## Metric definitions (document formulas in docs/methodology.md)
 Daily log/simple returns; annualized vol (252d); rolling 60d vol; max drawdown;
@@ -133,7 +140,9 @@ not used in v1. Read from `macro_asof` (applies the publication lags, ADR 0005).
 v2 (config/regime_model.yaml, ADR 0007): Gaussian HMM, states ordered by SPY-vol mean after
 each fit; `point_in_time` = filtered probabilities with yearly refits (the only variant for
 comparisons of performance), `full_sample` = smoothed, descriptive only. `mrm regimes-v2`
-reports where v1 and v2 disagree, honestly; agreement is not a validation. Avoid look-ahead
+reports where v1 and v2 disagree, honestly; agreement is not a validation. Downstream use
+(ADR 0008): v1 drives per-regime tables; v2 is only a descriptive stress / no-stress contrast and
+never decides allocations or the backtest. Avoid look-ahead
 bias: use only information available at each date (row t is known at the close of t).
 
 ## Allocation & backtest

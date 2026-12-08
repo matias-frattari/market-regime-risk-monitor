@@ -343,3 +343,7 @@ emission mean can differ from what the days it labels look like.
 - **Model assumptions.** Gaussian, diagonal emissions with a constant transition matrix. EM
   finds local optima. Expanding z-scores drift as history accumulates.
 - **Inherited data limits.** NFCI is FRED's latest vintage, backcast before 2011-06 (ADR 0005).
+- **Downstream use (ADR 0008).** v1 is the primary regime signal for Phase 4. v2 `point_in_time`
+  is read only as stress / no stress, as a descriptive contrast. It never decides allocations,
+  rebalancing or the backtest. Per-regime tables do not support conclusions about performance in
+  stress: since 2010-07 v1 has no stress days, and all v1 stress is 2008–09 on backcast NFCI.
