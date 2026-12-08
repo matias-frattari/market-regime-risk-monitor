@@ -311,6 +311,22 @@ full-sample version is NULL only on the first `window` rows.
 - tension/stress/NULL days inside four dated windows (GFC, COVID, 2022, March 2023; sources in
   the config), as description, not as targets
 
+### State diagnostics (`mrm regimes-v2-diagnose`, read-only)
+
+Describes the stored `point_in_time` states of `fact_regimes_v2` as they are; it refits nothing,
+adds no threshold or label and writes nothing (the warehouse is opened read-only).
+`full_sample` rows are ignored. Aggregates only:
+
+- profile per state: days, share, mean and median SPY 60-day vol, mean NFCI and T10Y2Y, share of
+  days with T10Y2Y < 0 (over days with a known T10Y2Y)
+- stress episodes: start, end, length, the same means, whether the episode starts on a refit day
+  (the first fit included), ends the trading day before a refit, or reaches the end of the data
+- refit segments × state: days and means. A segment is a run of days with the same
+  `train_end_date`, i.e. the days labelled by one fit
+
+All means are over the **labelled days** of a state, not the HMM emission means: a state's
+emission mean can differ from what the days it labels look like.
+
 ### Limitations
 
 - **Not a validation.** v1 and v2 have no ground truth. Their agreement, or the overlap with

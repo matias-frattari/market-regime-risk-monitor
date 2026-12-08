@@ -113,7 +113,7 @@ every query. If the provider fixes its data, the correction stops applying by it
 
 Check rules and thresholds: `docs/data_dictionary.md`, "Data quality checks".
 `src/mrm/cli.py` dispatches `mrm ingest prices|macro`, `mrm check`, `mrm metrics`,
-`mrm regimes` and `mrm regimes-v2` to the module entry points.
+`mrm regimes`, `mrm regimes-v2` and `mrm regimes-v2-diagnose` to the module entry points.
 
 ## Regimes (`src/mrm/regimes/`, `uv run mrm regimes`, `uv run mrm regimes-v2`)
 
@@ -127,6 +127,8 @@ Check rules and thresholds: `docs/data_dictionary.md`, "Data quality checks".
 | `hmm.py` | v2: best-of-`n_init` Gaussian HMM fit (hmmlearn, single-threaded), state ordering by SPY volatility, numpy forward filter (filtered probabilities), smoothed posteriors for the descriptive variant only |
 | `v2.py` | v2 pure builder: refit schedule, `point_in_time` (yearly refits, filtered) and `full_sample` (smoothed) variants, fit log |
 | `report_v2.py` | Aggregates only: NULLs with reasons, fit log, shares, episodes, changes per year, v1 × v2 confusion matrices, agreement per year, dated windows |
+| `diagnose_v2.py` | v2 pure diagnostics of the stored point-in-time states: profile per state, stress episodes vs refits, refit segments (from `train_end_date`) × state |
+| `run_diagnose_v2.py` | CLI `mrm regimes-v2-diagnose`: opens the warehouse read-only, reads `fact_regimes_v2` only (no refit, no clean-layer sync, nothing written), prints the diagnostics |
 | `run_v2.py` | CLI: loads `config/regime_model.yaml` and `config/regime_rules.yaml`, prepares the clean layer, builds v2, recomputes v1 in memory, rebuilds `fact_regimes_v2`, prints the report |
 
 `io.py` also writes and reads `fact_regimes_v2`.

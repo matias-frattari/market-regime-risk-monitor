@@ -113,6 +113,9 @@ are reconstructions.
   it from the config, never hard-code it), so no point-in-time label for 2008-09.
   `full_sample` variant (`is_point_in_time = false`, smoothed) is descriptive only: never use
   it for performance or backtests. Hyperparameters are a priori: never tune them on results.
+- Phase 3.3 done: `mrm regimes-v2-diagnose` (read-only) describes the stored PIT states: profile
+  per state, stress episodes vs refits, refit segments x state (means of labelled days, not
+  emission means). Input for ADR 0008 (not written yet).
 - Next: Phase 4 allocation strategies + backtest, performance per regime (act on the regime of
   `t` from `t + 1`; state the SPY-volatility circularity next to per-regime tables).
 
@@ -192,5 +195,10 @@ live Tableau Public link; methodology and limitations documented.
   full rebuild of fact_regimes_v2 in one transaction; prints aggregates only: NULLs with
   reasons, fit log, shares, episodes, changes per year, v1 x v2 confusion matrices, agreement
   per year, dated windows; ~10 s; exit 1 no data / too short for a first fit, 2 config error)
+- regimes v2 diagnostics: `uv run mrm regimes-v2-diagnose` (= `python -m mrm.regimes.run_diagnose_v2`;
+  opens the warehouse read-only and reads only `fact_regimes_v2` point_in_time rows: no refit, no
+  clean-layer sync, nothing written; prints profile per state, stress episodes with
+  starts/ends-on-refit and reaches-end flags, refit segments (from train_end_date) x state; exit 1
+  no warehouse / no labelled PIT rows)
 - test: `uv run ruff check . && uv run ruff format --check . && uv run pytest`
 - export: TBD

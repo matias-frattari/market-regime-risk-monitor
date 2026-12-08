@@ -37,6 +37,7 @@ uv run pytest
 # metrics: uv run mrm metrics [--portfolio PATH] [--dry-run]
 # regimes: uv run mrm regimes [--dry-run]      (rules-based v1)
 #          uv run mrm regimes-v2 [--dry-run]   (HMM v2, point-in-time + comparison with v1)
+#          uv run mrm regimes-v2-diagnose      (read-only profile of the v2 point-in-time states)
 # test:    uv run pytest
 # export:  TBD
 ```
